@@ -2,23 +2,168 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+  font-family: sans-serif;
 }
 
 html,
 body {
-  width: 100%;
-  height: 100%;
-  background-color: black;
+  min-height: 100vh;
+  padding: 0 10px ;
+  background-color: rgb(255, 255, 255);
+
   display: flex;
   align-items: center;
   justify-content: center;
 }
-main{
-  padding: 20px 40px;
-  background-color: #653434;
 
-  h2{
-    font-size: 90px;
-    color: white;
+.wrapper {
+  border-radius: 20px;
+  padding: 35px 40px;
+  background-color: #141414;
+
+  header {
+    color: #b2b2b2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    h2 {
+      font-size: 1.6rem;
+    }
+    .column {
+      display: flex;
+      align-items: center;
+      span {
+        font-weight: 500;
+        font-size: 1.19rem;
+        margin-right: 15px;
+      }
+    }
+    .volume-slider input {
+      outline: none;
+      accent-color: #fff;
+    }
+    .keys-checkbox {
+      input {
+        width: 60px;
+        height: 30px;
+        background-color: #4b4b4b;
+        position: relative;
+        appearance: none;
+        border-radius: 30px;
+        outline: none;
+        cursor: pointer;
+      }
+      input::before {
+        content: "";
+        height: 20px;
+        width: 20px;
+        background-color: #8c8c8c;
+        border-radius: inherit;
+        position: absolute;
+        top: 50%;
+        left: 5px;
+        transform: translateY(-50%);
+        transition: all 0.3s ease;
+      }
+      input:checked::before {
+        left: 35px;
+        background-color: #fff;
+      }
+    }
+  }
+
+  .piano-keys {
+    display: flex;
+    margin-top: 40px;
+    cursor: pointer;
+
+    .key {
+      list-style: none;
+      user-select: none;
+      color: #a2a2a2;
+      text-transform: uppercase;
+      position: relative;
+
+      span {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        font-size: 1.13rem;
+        text-align: center;
+      }
+    }
+    .key.hide span {
+      display: none;
+    }
+
+    .black {
+      width: 44px;
+      height: 140px;
+      z-index: 4;
+      margin: 0 -22px 0 -22px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(#333, #000);
+    }
+    .black.active {
+      box-shadow: inset -5px 5px 10px rgba(255, 255, 255, 0.2);
+      background: linear-gradient(to bottom, #000, #2d2d2d);
+      top: 5px;
+    }
+
+    .white {
+      width: 70px;
+      height: 230px;
+      border-radius: 0 0 8px 8px;
+      border: 1px solid #000000;
+      background: linear-gradient(#fff 96%, #eee 4%);
+    }
+    .white.active {
+      box-shadow: inset -5px 5px 20px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(to bottom, #fff 0%, #eee 100%);
+      top: 5px;
+    }
+  }
+}
+
+@media screen and (max-width: 815px) {
+  .wrapper{
+    padding: 25px;
+    header{
+      flex-direction: column;
+      :where(h2, .column){
+        margin-bottom: 13px;
+      }
+    }
+    .volume-slider input{
+      max-width: 100px;
+    }
+    .piano-keys{
+      margin-top: 20px;
+      .key:where(:nth-child(9), :nth-child(10)){
+        display: none;
+      }
+      .black{
+        height: 100px;
+        width: 40px;
+        margin: 0 -20px 0 -20px;
+      }
+      .white{
+        height: 180px;
+        width: 60px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 615px) {
+  .piano-keys .key:nth-child(13),
+  .piano-keys .key:nth-child(14),
+  .piano-keys .key:nth-child(15),
+  .piano-keys .key:nth-child(16),
+  .piano-keys .key:nth-child(17){
+    display: none;
+  }
+  .piano-keys .white{
+    width: 50px;
   }
 }
