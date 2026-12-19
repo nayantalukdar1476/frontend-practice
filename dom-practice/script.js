@@ -1,39 +1,68 @@
-const pianoKeys = document.querySelectorAll(".piano-keys .key"),
-volumeSlider = document.querySelector(".volume-slider input"),
-keysCheckbox = document.querySelector(".keys-checkbox input");
+const main = document.querySelector("main");
 
-let allKeys = [],
-audio = new Audio("tunes/a.wav");
+const sec1 = document.querySelector(".section1");
 
-const playTune = (key) =>{
-  audio.src = `tunes/${key}.wav`;
-  audio.play();
-  
+const sec2 = document.querySelector(".section2");
+const btn = document.querySelectorAll(".btn button");
 
-  const clickedKey = document.querySelector(`[data-key = "${key}"]`);
-  clickedKey.classList.add("active");
+const sec3 = document.querySelector(".section3");
+const pera = document.querySelectorAll(".container .pera");
+const btn2 = document.querySelector(".section3 button");
+
+//sec1
+setTimeout(() => {
+  sec1.style.opacity = "0";
+  sec1.style.transform = "translateY(-30px)";
   setTimeout(() => {
-    clickedKey.classList.remove("active");
-  }, 150);
-}
+    sec1.style.display = "none";
 
-pianoKeys.forEach(key =>{
-  allKeys.push(key.dataset.key);
-  key.addEventListener("click", ()=> playTune(key.dataset.key));
-})
+    //sec2 show
+    sec2.style.display = "flex";
 
-const handleVolume = (e) =>{
-  audio.volume = e.target.value;
-}
+    setTimeout(() => {
+      sec2.style.opacity = "1";
+      sec2.style.transform = "translateY(0)";
+    }, 100);
+  }, 800);
+}, 2000);
 
-const showHideKeys = (e) =>{
-  pianoKeys.forEach(key => key.classList.toggle("hide"));
-}
+//sec2
+btn.forEach((button) => {
+  button.addEventListener("click", () => {
+    //sec2 hide
+    sec2.style.opacity = "0";
+    sec2.style.transform = "translateX(-10px)";
 
-const pressedKey = (e) =>{
-  if(allKeys.includes(e.key)) playTune(e.key);
-}
+    setTimeout(() => {
+      sec2.style.display = "none";
 
-keysCheckbox.addEventListener("click",showHideKeys);
-volumeSlider.addEventListener("input",handleVolume);
-document.addEventListener("keydown",pressedKey);
+      //sec3 show
+      sec3.style.display = "flex";
+
+      setTimeout(() => {
+        sec3.style.opacity = "1";
+        sec3.style.transform = "translateX(0)";
+      }, 100);
+    }, 500);
+
+    pera.forEach((pera, index) => {
+      setTimeout(
+        () => {
+          pera.style.opacity = "1";
+          pera.style.transform = "translateY(0)";
+        },
+        (index + 1) * 800,
+      );
+    });
+  });
+});
+
+//sec3
+btn2.addEventListener("click", () => {
+  sec3.style.opacity = "0";
+  sec3.style.transform = "translateX(-10px)";
+
+  setTimeout(() => {
+    sec3.style.display = "none";
+  }, 500);
+});
